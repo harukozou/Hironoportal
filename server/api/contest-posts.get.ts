@@ -1,16 +1,12 @@
-import { promises as fs } from "fs";
-import path from "path";
+import contestPosts from "../data/contest-posts.json";
 
 export default defineEventHandler(async () => {
   try {
-    const filePath = path.resolve(
-      process.cwd(),
-      "server/data/contest-posts.json",
-    );
-    const data = await fs.readFile(filePath, "utf-8");
-    return JSON.parse(data);
+    // In a Vercel/Nitro environment, importing the JSON directly 
+    // is the safest way to ensure it gets bundled and prevents path resolution errors.
+    return contestPosts;
   } catch (error) {
-    console.error("Error reading contest posts from JSON:", error);
+    console.error("Error reading contest posts:", error);
     return [];
   }
 });
